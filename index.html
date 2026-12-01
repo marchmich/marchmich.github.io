@@ -311,59 +311,98 @@
   }
 
   /* ---------- Skills ---------- */
-  .icon-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 34px;
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 18px;
   }
 
-  .icon-item {
+  .skill-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    padding: 20px 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    transition: transform .2s;
+    gap: 12px;
+    transition: transform .2s, box-shadow .2s;
   }
 
-  .icon-item:hover { transform: translateY(-4px) scale(1.05); }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 
-  .icon-item img { width: 54px; height: 54px; object-fit: contain; }
-  .icon-item span { font-size: 0.95rem; font-weight: 500; }
+  .skill-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    letter-spacing: 0.2px;
+  }
+
+  .skill-card span { font-size: 0.92rem; font-weight: 500; text-align: center; }
 
   /* ---------- Languages ---------- */
-  .lang-grid { display: flex; flex-wrap: wrap; gap: 18px; }
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+  }
 
   .lang-card {
     background: white;
     border-radius: 12px;
     box-shadow: var(--shadow-sm);
-    padding: 18px 26px;
-    min-width: 120px;
+    padding: 20px 22px;
     text-align: center;
     transition: transform .2s, box-shadow .2s;
   }
 
   .lang-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-  .lang-card .lang-name { font-weight: 600; font-size: 1.05rem; }
-  .lang-card .lang-level { font-size: 0.85rem; color: var(--sage); font-style: italic; margin-top: 4px; }
+  .lang-card .lang-name { font-weight: 600; font-size: 1.05rem; margin-bottom: 10px; }
+  .lang-card .lang-level { font-size: 0.8rem; color: var(--sage); margin-top: 8px; }
+
+  .dot-scale {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .dot-scale span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(10, 51, 35, 0.15);
+  }
+
+  .dot-scale span.filled { background: var(--teal); }
 
   /* ---------- Memberships ---------- */
   .member-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 34px;
+    gap: 18px;
   }
 
-  .member-item {
+  .member-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    padding: 16px 20px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
     gap: 10px;
-    transition: transform .2s;
+    align-items: center;
+    transition: transform .2s, box-shadow .2s;
   }
 
-  .member-item:hover { transform: translateY(-4px) scale(1.05); }
-  .member-item span { font-size: 0.95rem; font-weight: 500; text-align: center; }
+  .member-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .member-card svg { flex-shrink: 0; width: 28px; height: 28px; }
+  .member-card .member-name { font-weight: 600; font-size: 0.92rem; }
 
   /* ---------- Credentials ---------- */
   .cred-grid {
@@ -588,37 +627,37 @@
   <section id="skills">
     <div class="wrap">
       <h2 class="section-title">Skills</h2>
-      <div class="icon-grid">
-        <div class="icon-item">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" onerror="this.src='https://cdn.simpleicons.org/python/3776AB'" />
+      <div class="skill-grid">
+        <div class="skill-card">
+          <div class="skill-badge" style="background:#3776AB;">Py</div>
           <span>Python</span>
         </div>
-        <div class="icon-item">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" alt="R" onerror="this.src='https://cdn.simpleicons.org/r/276DC3'" />
+        <div class="skill-card">
+          <div class="skill-badge" style="background:#276DC3;">R</div>
           <span>R</span>
         </div>
-        <div class="icon-item">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL" onerror="this.src='https://cdn.simpleicons.org/mysql/4479A1'" />
+        <div class="skill-card">
+          <div class="skill-badge" style="background:#4479A1;">SQL</div>
           <span>SQL</span>
         </div>
-        <div class="icon-item">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" onerror="this.src='https://cdn.simpleicons.org/css3/1572B6'" />
+        <div class="skill-card">
+          <div class="skill-badge" style="background:#1572B6;">CSS</div>
           <span>CSS</span>
         </div>
-        <div class="icon-item">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" onerror="this.src='https://cdn.simpleicons.org/c/A8B9CC'" />
+        <div class="skill-card">
+          <div class="skill-badge" style="background:#5C6BC0;">C</div>
           <span>C</span>
         </div>
-        <div class="icon-item">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" onerror="this.src='https://cdn.simpleicons.org/nodedotjs/339933'" />
+        <div class="skill-card">
+          <div class="skill-badge" style="background:#339933;">JS</div>
           <span>Node.js</span>
         </div>
-        <div class="icon-item">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" onerror="this.src='https://cdn.simpleicons.org/react/61DAFB'" />
+        <div class="skill-card">
+          <div class="skill-badge" style="background:#105666;">Re</div>
           <span>React</span>
         </div>
-        <div class="icon-item">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma" onerror="this.src='https://cdn.simpleicons.org/figma/F24E1E'" />
+        <div class="skill-card">
+          <div class="skill-badge" style="background:#E24F88;">Fig</div>
           <span>Figma</span>
         </div>
       </div>
@@ -629,10 +668,24 @@
     <div class="wrap">
       <h2 class="section-title">Languages</h2>
       <div class="lang-grid">
-        <div class="lang-card"><div class="lang-name">English</div></div>
-        <div class="lang-card"><div class="lang-name">Spanish</div></div>
-        <div class="lang-card"><div class="lang-name">German</div><div class="lang-level">Intermediate</div></div>
-        <div class="lang-card"><div class="lang-name">Portuguese</div><div class="lang-level">Intermediate</div></div>
+        <div class="lang-card">
+          <div class="lang-name">English</div>
+          <div class="dot-scale"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Spanish</div>
+          <div class="dot-scale"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">German</div>
+          <div class="dot-scale"><span class="filled"></span><span class="filled"></span><span></span><span></span></div>
+          <div class="lang-level">Intermediate</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Portuguese</div>
+          <div class="dot-scale"><span class="filled"></span><span class="filled"></span><span></span><span></span></div>
+          <div class="lang-level">Intermediate</div>
+        </div>
       </div>
     </div>
   </section>
@@ -641,29 +694,29 @@
     <div class="wrap">
       <h2 class="section-title">Memberships</h2>
       <div class="member-grid">
-        <div class="member-item">
-          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="member-card">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M36 4L20 36H28L18 60L44 28H36L36 4Z" stroke="#E24F88" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>ColorStack</span>
+          <div class="member-name">ColorStack</div>
         </div>
-        <div class="member-item">
-          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="member-card">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M32 4L38.8 22.4L58 24L42 36.8L46.4 56L32 46.4L17.6 56L22 36.8L6 24L25.2 22.4L32 4Z" stroke="#839958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>CodePath</span>
+          <div class="member-name">CodePath</div>
         </div>
-        <div class="member-item">
-          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="member-card">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M32 18C28 14 22 14 18 18C14 22 14 28 18 32L32 46L46 32C50 28 50 22 46 18C42 14 36 14 32 18Z" stroke="#E24F88" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Rewriting the Code</span>
+          <div class="member-name">Rewriting the Code</div>
         </div>
-        <div class="member-item">
-          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="member-card">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M48 44C50.2 44 52 42.2 52 40C52 37.8 50.2 36 48 36C47.8 32 45.4 28.6 42 27C42.6 25.2 42 23 40.4 21.4C38.8 19.8 36.6 19.2 34.8 19.8C32.4 16.4 28.2 14 24 14C17.4 14 12 19.4 12 26C12 26.2 12 26.4 12 26.6C8.6 27.2 6 30.2 6 34C6 38.4 9.6 42 14 42H48Z" stroke="#839958" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Girls Who Code</span>
+          <div class="member-name">Girls Who Code</div>
         </div>
       </div>
     </div>
